@@ -19,6 +19,7 @@ import { initHome } from './../../components/Home.js';
 import { initRemindersView } from './../../features/reminder/RemindersView.js';
 import { startAlarmScheduler } from './../../features/reminder/Reminders.js';
 import { initMachines } from './../../components/MachinesView.js'; 
+import { initCalendar } from '../../components/Calendar.js';
 
 
 /* ---- Cerrar sesión ---- */
@@ -48,3 +49,4 @@ initHome();
 initRemindersView();
 startAlarmScheduler();
 initMachines();
+initCalendar();

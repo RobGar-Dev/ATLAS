@@ -37,7 +37,7 @@ function renderBoard() {
     if (stat) stat.textContent = all.filter((r) => r.estado !== 'completado').length;
 }
 
-function openDetail(id) {
+export function openDetail(id) {
     const r = getReminder(id);
     if (!r) return;
 

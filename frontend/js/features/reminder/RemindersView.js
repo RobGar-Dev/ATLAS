@@ -188,6 +188,16 @@ async function retryAlarm(folio) {
 }
 
 /* ---------------------------------------------------------------
+   Abre el formulario de alta con el día indicado (YYYY-MM-DD) como inicio y término.
+   --------------------------------------------------------------- */
+    function openNewReminder(day){
+    openForm();
+    const form = $('reminderForm');
+    form.elements.fechaInicio.value = day;
+    form.elements.fechaTermino.value = day;
+   }
+
+/* ---------------------------------------------------------------
    Arranque
    --------------------------------------------------------------- */
 export function initRemindersView() {
@@ -231,4 +241,6 @@ export function initRemindersView() {
         const btn = e.target.closest('[data-retry]');
         if (btn) retryAlarm(btn.dataset.retry);
     });
+    document.addEventListener('reminder:new', (e) => openNewReminder(e.detail.day));
 }
+

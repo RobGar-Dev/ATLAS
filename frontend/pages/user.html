@@ -41,6 +41,13 @@
                 <ul class="nav-list">
 
                     <li class="nav-item">
+                        <a href="#inicio" class="nav-link active" data-section="inicio">
+                            <span class="nav-icon" aria-hidden="true">🏠</span>
+                            <span class="nav-text">Inicio</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
                         <a href="#recordatorios" class="nav-link" data-section="recordatorios">
                             <span class="nav-icon" aria-hidden="true">📌</span>
                             <span class="nav-text">Recordatorios</span>
@@ -109,13 +116,58 @@
                     </div>
 
                     <div class="stats-grid" aria-label="Indicadores">
-
-
                         <a href="#recordatorios" class="stat-card" data-stat="recordatorios">
                             <span class="stat-icon" aria-hidden="true">📌</span>
                             <p class="stat-label">Recordatorios</p>
                             <p class="stat-value">—</p>
                         </a>
+                    </div>
+
+                    <div class="home-layout">
+                        <!-- Calendario grande -->
+                        <div class="calendar-interactive" id="calendar" aria-label="Calendario de actividades">
+                            <header class="cal-header">
+                                <div class="cal-pickers">
+                                    <select id="calMonth" class="cal-select" aria-label="Mes"></select>
+                                    <select id="calYear" class="cal-select" aria-label="Año"></select>
+                                </div>
+                                <div class="cal-nav">
+                                    <button type="button" class="btn btn-ghost btn-sm" id="calPrev"
+                                        aria-label="Mes anterior">‹</button>
+                                    <button type="button" class="btn btn-outline btn-sm" id="calToday">Hoy</button>
+                                    <button type="button" class="btn btn-ghost btn-sm" id="calNext"
+                                        aria-label="Mes siguiente">›</button>
+                                </div>
+                            </header>
+                            <p class="cal-summary" id="calSummary"></p>
+
+                            <div class="cal-weekdays" id="calWeekdays" aria-hidden="true"></div>
+                            <div class="cal-grid" id="calGrid"></div>
+
+                            <ul class="cal-legend">
+                                <li><i class="cal-swatch cal-swatch-busy"></i> Día ocupado</li>
+                                <li><i class="cal-dot" style="--estado-color:var(--color-status-incompleto)"></i>
+                                    Incompleto</li>
+                                <li><i class="cal-dot" style="--estado-color:var(--color-status-proceso)"></i> En
+                                    proceso</li>
+                                <li><i class="cal-dot" style="--estado-color:var(--color-status-completado)"></i>
+                                    Completado</li>
+                                <li><i class="cal-dot" style="--estado-color:var(--color-status-externo)"></i> Externo
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Tarjetas del día seleccionado -->
+                        <aside class="aside" aria-live="polite">
+                            <header class="aside-head">
+                                <div>
+                                    <h3 class="cal-day-title" id="calDayTitle"></h3>
+                                    <p class="cal-day-sub" id="calDaySub"></p>
+                                </div>
+                                <button type="button" class="btn btn-accent btn-sm" id="calAdd">+ Agregar</button>
+                            </header>
+                            <div id="calDayList"></div>
+                        </aside>
                     </div>
 
                     <div class="board" id="board" aria-label="Recordatorios por estado"></div>

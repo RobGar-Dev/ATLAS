@@ -1,0 +1,9 @@
+/** Error "esperado": el cliente recibe este mensaje tal cual. */
+export class AppError extends Error {
+    constructor(status, code, message, details) {
+        super(message);
+        this.status = status;
+        this.code = code;
+        this.details = details;
+    }
+}
